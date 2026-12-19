@@ -30,6 +30,7 @@ def read_entry():
 
 def main():
     payload = read_entry()
+    assert len(payload) > 200_000, "picture is too thin to carry real detail"
     assert payload[-2:] == b"\xff\xd9", "entry.jpg has no JPEG end marker"
     os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
     with open(OUTPUT_PATH, "wb") as handle:
